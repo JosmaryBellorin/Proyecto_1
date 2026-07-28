@@ -1,3 +1,7 @@
+<?php
+$paginaActual = basename($_SERVER['PHP_SELF']);
+?>
+
 <div class="col-md-2 sidebar min-vh-100 p-3">
 
     <div class="text-center mb-4">
@@ -6,17 +10,20 @@
 
         <h5 class="mt-2">Personal Administrativo</h5>
 
-        <small class="text-secondary">Panel Principal</small>
+        <small class="text-light"> Sistema Decarrerita </small>
 
     </div>
 
+
     <hr class="text-secondary">
+
 
     <ul class="nav flex-column">
 
+
         <li class="nav-item mb-2">
 
-            <a class="nav-link text-white active" href="../personal/menu.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'menu.php') ? 'active' : ''; ?>" href="../personal/menu.php">
 
                 <i class="bi bi-speedometer2"></i>
 
@@ -26,9 +33,10 @@
 
         </li>
 
+
         <li class="nav-item mb-2">
 
-            <a class="nav-link text-white" href="../personal/gestionar_choferes.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'gestionar_choferes.php') ? 'active' : ''; ?>" href="../personal/gestionar_choferes.php">
 
                 <i class="bi bi-person-vcard-fill"></i>
 
@@ -38,9 +46,23 @@
 
         </li>
 
+
         <li class="nav-item mb-2">
 
-            <a class="nav-link text-white" href="../personal/evaluaciones.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'traslados.php') ? 'active' : ''; ?>" href="../personal/traslados.php">
+
+                <i class="bi bi-car-front-fill"></i>
+
+                Traslados
+
+            </a>
+
+        </li>
+
+
+        <li class="nav-item mb-2">
+
+            <a class="nav-link text-white <?php echo ($paginaActual == 'evaluaciones.php') ? 'active' : ''; ?>" href="../personal/evaluaciones.php">
 
                 <i class="bi bi-clipboard2-pulse-fill"></i>
 
@@ -50,9 +72,10 @@
 
         </li>
 
+
         <li class="nav-item mb-2">
 
-            <a class="nav-link text-white" href="../personal/revisiones.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'revisiones.php') ? 'active' : ''; ?>" href="../personal/revisiones.php">
 
                 <i class="bi bi-car-front-fill"></i>
 
@@ -62,9 +85,10 @@
 
         </li>
 
+
         <li class="nav-item mb-2">
 
-            <a class="nav-link text-white" href="../personal/pagos.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'pagos.php') ? 'active' : ''; ?>" href="../personal/pagos.php">
 
                 <i class="bi bi-cash-stack"></i>
 
@@ -74,9 +98,11 @@
 
         </li>
 
-    </ul>
+         </ul>
+
 
     <hr class="text-secondary">
+
 
     <a href="../../index.php" class="btn btn-danger w-100">
 
@@ -85,5 +111,6 @@
         Cerrar sesión
 
     </a>
+
 
 </div>

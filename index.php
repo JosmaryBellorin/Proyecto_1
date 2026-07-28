@@ -5,29 +5,15 @@ include("includes/header.php");
 <div class="container mt-5">
     <section class="hero-section p-4 p-lg-5 mb-5 rounded-4 shadow-sm bg-white">
         <div class="row align-items-center gy-4">
-
-    
             <div class="col-lg-6">
-                <span class="badge-deca mb-3">Bienvenido a Decarrerita</span>
+                <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+                    <img src="assets/img/logo_2.png" alt="Decarrerita Logo" style="max-height: 100px; width: auto;">
+                    <span class="text-dark mb-0 fs-5 fw-bold">Bienvenido a Decarrerita</span>
+                </div>
                 <h1 class="display-5 fw-bold">Tu sistema de transporte urbano eficiente y seguro</h1>
                 <p class="lead text-muted">Solicita conductores, vehículos y traslados en una sola plataforma con estadísticas claras y acceso rápido desde cualquier dispositivo.</p>
                 <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
-                    <a href="vistas/login/login.php" class="btn btn-primary btn-lg">Ingresar al sistema</a>
-                    
-                </div>
-                <div class="row g-3 mt-4">
-                    <div class="col-6">
-                        <div class="info-box p-3 rounded-4 bg-light">
-                            <h5 class="mb-1">+1200</h5>
-                            <small>Conductores activos</small>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="info-box p-3 rounded-4 bg-light">
-                            <h5 class="mb-1">+3500</h5>
-                            <small>Viajes registrados</small>
-                        </div>
-                    </div>
+                    <a href="vistas/login/login.php" class="btn btn-blue btn-lg">Ingresar al sistema</a>
                 </div>
             </div>
             <div class="col-lg-6 text-center">
@@ -36,6 +22,8 @@ include("includes/header.php");
                         <div class="carousel-indicators">
                             <button type="button" data-bs-target="#driverCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
                             <button type="button" data-bs-target="#driverCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#driverCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                            <button type="button" data-bs-target="#driverCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
                         </div>
                         <div class="carousel-inner rounded-3 shadow-sm">
                             <div class="carousel-item active">
@@ -43,6 +31,12 @@ include("includes/header.php");
                             </div>
                             <div class="carousel-item">
                                 <img src="assets/img/conductor.png" class="d-block w-100" alt="Conductor Decarrerita" style="height: 380px; object-fit: cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="assets/img/conductor_2.png" class="d-block w-100" alt="Conductor 2 Decarrerita" style="height: 380px; object-fit: cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="assets/img/conductor_3.png" class="d-block w-100" alt="Conductor 3 Decarrerita" style="height: 380px; object-fit: cover;">
                             </div>
                         </div>
                         <button class="carousel-control-prev" type="button" data-bs-target="#driverCarousel" data-bs-slide="prev">
@@ -107,5 +101,5 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 
 <?php
-include("includes/footer.php");
+include("includes/footer_public.php");
 ?>

@@ -28,6 +28,8 @@ $bancos = $conexion->query("SELECT id_banco, nombre_banco FROM banco ORDER BY no
 
 /*=========================
 LISTA DE TODOS LOS CHOFERES
+(solo su vehículo inicial, para evitar duplicados
+ cuando el chofer tiene varios vehículos registrados)
 =========================*/
 
 $sql = "SELECT c.id_chofer, u.id_usuario, u.nombres, u.apellidos, u.cedula, u.correo, u.telefono,
@@ -35,7 +37,9 @@ $sql = "SELECT c.id_chofer, u.id_usuario, u.nombres, u.apellidos, u.cedula, u.co
                v.id_vehiculo, v.placa, v.marca, v.modelo, v.anio, v.color
         FROM chofer c
         INNER JOIN usuario u ON u.id_usuario = c.id_usuario
-        LEFT JOIN vehiculo v ON v.id_chofer = c.id_chofer
+        LEFT JOIN vehiculo v ON v.id_vehiculo = (
+            SELECT MIN(id_vehiculo) FROM vehiculo WHERE id_chofer = c.id_chofer
+        )
         ORDER BY c.fecha_registro DESC";
 
 $choferes = $conexion->query($sql);

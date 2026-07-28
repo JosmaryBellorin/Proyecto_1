@@ -31,9 +31,7 @@ REVISIONES PROGRAMADAS
 (vehículos que aún no tienen ninguna revisión registrada)
 =========================*/
 
-$sql = "SELECT COUNT(*) AS total
-        FROM vehiculo v
-        WHERE v.id_vehiculo NOT IN (SELECT id_vehiculo FROM revision_vehiculo)";
+$sql = "SELECT COUNT(*) AS total FROM vehiculo WHERE estado_vehiculo = 'Pendiente'";
 $revisiones_programadas = $conexion->query($sql)->fetch_assoc()["total"];
 
 /*=========================
@@ -42,6 +40,17 @@ PAGOS PROCESADOS (suma total)
 
 $sql = "SELECT COALESCE(SUM(monto_pagado), 0) AS total FROM pago_chofer";
 $pagos_procesados = $conexion->query($sql)->fetch_assoc()["total"];
+
+/*=========================
+PAGOS PENDIENTES
+(traslados finalizados que aún no tienen pago registrado)
+=========================*/
+
+$sql = "SELECT COUNT(*) AS total
+        FROM traslado t
+        WHERE t.estado_traslado = 'Finalizado'
+        AND t.id_traslado NOT IN (SELECT id_traslado FROM pago_chofer WHERE id_traslado IS NOT NULL)";
+$pagos_pendientes = $conexion->query($sql)->fetch_assoc()["total"];
 
 include("../../includes/header.php");
 ?>
@@ -113,6 +122,20 @@ include("../../includes/header.php");
                 </div>
 
             </div>
+
+            <div class="row justify-content-center mt-3">
+                <div class="col-md-4">
+                    <div class="card shadow card-Pagos h-100">
+                        <div class="card-body text-center">
+                            <img src="../../assets/img/personal/Pagos.png" width="80" class="mb-3">
+                            <h3><?php echo $pagos_pendientes; ?></h3>
+                            <h5>Pagos</h5>
+                            <p class="text-secondary mb-0">Pendientes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </div>

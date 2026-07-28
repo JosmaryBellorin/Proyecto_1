@@ -763,41 +763,6 @@
 
                 <div class="card-body">
 
-                    <!-- Resumen -->
-
-                    <div class="alert alert-secondary">
-
-                        <h5 class="mb-3">
-
-                            Resumen de la solicitud
-
-                        </h5>
-
-                        <p class="mb-1">
-
-                            ✔ Datos personales
-
-                        </p>
-
-                        <p class="mb-1">
-
-                            ✔ Datos de acceso
-
-                        </p>
-
-                        <p class="mb-1">
-
-                            ✔ Información del vehículo
-
-                        </p>
-
-                        <p class="mb-3">
-
-                            ✔ Contactos de emergencia
-
-                        </p>
-
-                    </div>
 
                     <!-- Mensaje -->
 
@@ -855,7 +820,7 @@
 
                         <p class="mb-0">
 
-  Una vez validados los documentos y registradas las evaluaciones correspondientes en el sistema, su cuenta será activada si cumple con todos los requisitos establecidos. Le notificaremos el resultado de su solicitud a través de su correo electrónico registrado.
+  Una vez que los documentos sean validados y las evaluaciones correspondientes sean registradas en el sistema, se procederá con la activación de su cuenta si cumple con todos los requisitos establecidos. El resultado de su solicitud será enviado al correo electrónico registrado.
 
                         </p>
 
@@ -874,7 +839,7 @@
 
                         <p>
 
-                            administracion@decarrerita.com
+                            administracion@gmail.com
 
                         </p>
 
@@ -918,6 +883,19 @@
 </div>
 
 <script src="../../assets/js/registro_chofer.js"></script>
+
+
+<hr class="my-4">
+
+<p class="text-center mb-0">
+
+    ¿Ya tienes una cuenta?
+
+    <br>
+
+    <a href="../login/login.php">Iniciar sesión</a>
+
+</p>
 
 
 <?php include("../../includes/footer.php"); ?>

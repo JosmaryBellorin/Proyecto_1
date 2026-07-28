@@ -23,34 +23,38 @@ include("../../includes/header.php");
             Accede a tu cuenta para continuar.
         </p>
 
-<?php if(isset($_GET["registro"]) && $_GET["registro"]=="ok"){ ?>
+
+
+
+<?php if(isset($_GET["registro"]) && $_GET["registro"]=="cliente_ok"){ ?>
 
 <div class="alert alert-success text-center">
+
     <i class="bi bi-check-circle-fill"></i>
-    <strong>¡Solicitud enviada correctamente!</strong>
+
+    <strong>
+        ¡Cuenta creada correctamente!
+    </strong>
+
     <br>
-    Su solicitud fue enviada con éxito.
-    Espere la aprobación del personal administrativo para activar su cuenta.
+
+    Tu registro fue completado exitosamente.
+
+    <br>
+
+    Ya puedes iniciar sesión en Decarrerita.
+
 </div>
 
 <?php } ?>
 
-<?php if(isset($_GET["estado"]) && $_GET["estado"]=="pendiente"){ ?>
 
-<div class="alert alert-danger text-center">
-    <i class="bi bi-exclamation-triangle-fill"></i>
-    <strong>Cuenta no activada</strong>
-    <br>
-    Su cuenta aún no ha sido activada por el personal administrativo.
-</div>
-
-<?php } ?>
 
 <?php if(isset($_GET["error"]) && $_GET["error"]=="credenciales"){ ?>
 
 <div class="alert alert-danger text-center">
     <i class="bi bi-exclamation-triangle-fill"></i>
-    <strong>Usuario o contraseña incorrectos</strong>
+    <strong>Los datos ingresados son incorrectos</strong>
 </div>
 
 <?php } ?>

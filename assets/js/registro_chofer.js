@@ -50,13 +50,86 @@ function showStep(step) {
 function nextStep(step) {
 
 
+    // Validar el paso actual antes de avanzar
+
+    const campos = document.querySelectorAll(
+        "#step" + currentStep + " input"
+    );
+
+
+    for(let campo of campos){
+
+
+        if(!campo.value.trim()){
+
+
+            campo.classList.add("is-invalid");
+
+
+            alert("Debe completar todos los campos antes de continuar.");
+
+
+            campo.focus();
+
+
+            return;
+
+
+        }
+
+
+        else{
+
+
+            campo.classList.remove("is-invalid");
+
+
+        }
+
+
+    }
+
+
+
+    // Validación especial de contraseña
+
+    if(currentStep === 2){
+
+
+        const password =
+        document.querySelector('[name="password"]').value;
+
+
+        const confirmar =
+        document.querySelector('[name="confirmar_password"]').value;
+
+
+
+        if(password !== confirmar){
+
+
+            alert("Las contraseñas no coinciden.");
+
+
+            return;
+
+
+        }
+
+
+    }
+
+
+
+    // Si todo está correcto, avanzar
+
+
     currentStep = step;
 
     showStep(step);
 
+
 }
-
-
 
 //====================================
 // PASO ANTERIOR
@@ -64,13 +137,11 @@ function nextStep(step) {
 
 function previousStep(step) {
 
-
     currentStep = step;
 
     showStep(step);
 
 }
-
 
 
 //====================================

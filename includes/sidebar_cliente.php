@@ -1,3 +1,7 @@
+<?php
+$paginaActual = basename($_SERVER['PHP_SELF']);
+?>
+
 <div class="col-md-2 sidebar min-vh-100 p-3">
 
     <div class="text-center mb-4">
@@ -19,49 +23,67 @@
 
 
         <li class="nav-item mb-2">
-            <a class="nav-link text-white active" href="menu.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'menu.php') ? 'active' : ''; ?>" href="menu.php">
+
                 <i class="bi bi-speedometer2"></i>
+
                 Dashboard
+
             </a>
         </li>
 
 
         <li class="nav-item mb-2">
-            <a class="nav-link text-white" href="solicitar_traslado.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'solicitar_traslado.php') ? 'active' : ''; ?>" href="solicitar_traslado.php">
+
                 <i class="bi bi-taxi-front-fill"></i>
+
                 Solicitar traslado
+
             </a>
         </li>
 
 
         <li class="nav-item mb-2">
-            <a class="nav-link text-white" href="mis_traslados.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'mis_traslados.php') ? 'active' : ''; ?>" href="mis_traslados.php">
+
                 <i class="bi bi-map"></i>
+
                 Mis traslados
+
             </a>
         </li>
 
 
         <li class="nav-item mb-2">
-            <a class="nav-link text-white" href="recargar_saldo.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'recargar_saldo.php') ? 'active' : ''; ?>" href="recargar_saldo.php">
+
                 <i class="bi bi-cash-coin"></i>
+
                 Recargar saldo
+
             </a>
         </li>
 
 
         <li class="nav-item mb-2">
-            <a class="nav-link text-white" href="historial_recargas.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'historial_recargas.php') ? 'active' : ''; ?>" href="historial_recargas.php">
+
                 <i class="bi bi-clock-history"></i>
+
                 Historial de recargas
+
             </a>
         </li>
 
 
         <li class="nav-item mb-2">
-            <a class="nav-link text-white" href="mi_perfil.php">
+            <a class="nav-link text-white <?php echo ($paginaActual == 'mi_perfil.php') ? 'active' : ''; ?>" href="mi_perfil.php">
+
                 <i class="bi bi-person-fill"></i>
+
                 Mi perfil
+
             </a>
         </li>
 

@@ -43,8 +43,24 @@ if ($saldo < $costo) {
 }
 
 /*=========================
+VALIDAR QUE NO TENGA OTRO TRASLADO ACTIVO
+(Pendiente o En curso)
+=========================*/
+
+$sql = "SELECT id_traslado FROM traslado WHERE id_cliente = ? AND estado_traslado IN ('Pendiente', 'En curso')";
+$stmt = $conexion->prepare($sql);
+$stmt->bind_param("i", $id_cliente);
+$stmt->execute();
+$resultado = $stmt->get_result();
+
+if ($resultado->num_rows > 0) {
+    header("Location: ../vistas/cliente/solicitar_traslado.php?error=ya_tiene");
+    exit();
+}
+
+/*=========================
 BUSCAR CHOFERES DISPONIBLES
-(sin traslados "En curso" actualmente)
+(activo, vehículo apto, sin traslados "En curso")
 =========================*/
 
 $sql = "SELECT c.id_chofer, v.id_vehiculo
@@ -52,6 +68,7 @@ $sql = "SELECT c.id_chofer, v.id_vehiculo
         INNER JOIN vehiculo v ON v.id_chofer = c.id_chofer
         INNER JOIN usuario u ON u.id_usuario = c.id_usuario
         WHERE u.estado_usuario = 'Activo'
+        AND v.estado_vehiculo = 'Apto'
         AND c.id_chofer NOT IN (
             SELECT id_chofer FROM traslado WHERE estado_traslado = 'En curso'
         )";
@@ -78,13 +95,13 @@ $id_vehiculo = $chofer_asignado["id_vehiculo"];
 
 /*=========================
 REGISTRAR TRASLADO
-(el trigger trg_traslado_montos calcula
- monto_empresa y monto_chofer automáticamente)
+(nace en "Pendiente", esperando que el chofer lo acepte;
+ el trigger trg_traslado_montos calcula los montos)
 =========================*/
 
 $sql = "INSERT INTO traslado
         (id_cliente, id_chofer, id_vehiculo, fecha_hora, punto_origen, punto_destino, costo, monto_empresa, monto_chofer, estado_traslado)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, 'En curso')";
+        VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, 'Pendiente')";
 
 $stmt = $conexion->prepare($sql);
 $stmt->bind_param("iiisssd", $id_cliente, $id_chofer, $id_vehiculo, $fecha_hora, $punto_origen, $punto_destino, $costo);

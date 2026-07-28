@@ -28,11 +28,6 @@ $observacion_revision = trim($_POST["observacion_revision"]);
 $id_banco = $_POST["id_banco"];
 $numero_cuenta = trim($_POST["numero_cuenta"]);
 
-/*=========================
-OBTENER id_personal DEL
-PERSONAL ADMINISTRATIVO LOGUEADO
-=========================*/
-
 $sql = "SELECT id_personal FROM personal_administrativo WHERE id_usuario = ?";
 $stmt = $conexion->prepare($sql);
 $stmt->bind_param("i", $id_usuario_sesion);
@@ -41,8 +36,6 @@ $id_personal = $stmt->get_result()->fetch_assoc()["id_personal"];
 
 /*=========================
 REGISTRAR EVALUACIÓN PSICOLÓGICA
-(el trigger calcula automáticamente
- el campo "resultado": Apto/No Apto)
 =========================*/
 
 $sql = "INSERT INTO evaluacion_psicologica
@@ -54,8 +47,6 @@ $stmt->execute();
 
 /*=========================
 REGISTRAR REVISIÓN VEHICULAR
-(el trigger calcula automáticamente
- el campo "resultado": Apto/No Apto)
 =========================*/
 
 $sql = "INSERT INTO revision_vehiculo
@@ -91,6 +82,19 @@ if ($apto_evaluacion && $apto_revision) {
 $sql = "UPDATE usuario SET estado_usuario = ? WHERE id_usuario = ?";
 $stmt = $conexion->prepare($sql);
 $stmt->bind_param("si", $nuevo_estado, $id_usuario_chofer);
+$stmt->execute();
+
+/*=========================
+NUEVO: ACTUALIZAR ESTADO DEL VEHÍCULO
+(para que no siga apareciendo como "pendiente"
+ en la lista de revisiones.php)
+=========================*/
+
+$estado_vehiculo = $apto_revision ? "Apto" : "No Apto";
+
+$sql = "UPDATE vehiculo SET estado_vehiculo = ? WHERE id_vehiculo = ?";
+$stmt = $conexion->prepare($sql);
+$stmt->bind_param("si", $estado_vehiculo, $id_vehiculo);
 $stmt->execute();
 
 header("Location: ../vistas/personal/gestionar_choferes.php?ok=1");

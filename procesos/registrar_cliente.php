@@ -3,34 +3,30 @@
 include("../config/conexion.php");
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
-
     die("Acceso no permitido.");
-
 }
 
 /*=========================
 RECIBIR DATOS DEL FORMULARIO
 =========================*/
 
-$nombres = trim($_POST["nombre"]);
+$nombres   = trim($_POST["nombre"]);
 $apellidos = trim($_POST["apellido"]);
-$cedula = trim($_POST["cedula"]);
-$telefono = trim($_POST["telefono"]);
-$correo = trim($_POST["correo"]);
-$usuario = trim($_POST["usuario"]);
+$cedula    = trim($_POST["cedula"]);
+$telefono  = trim($_POST["telefono"]);
+$correo    = trim($_POST["correo"]);
+$usuario   = trim($_POST["usuario"]);
 $direccion = trim($_POST["direccion"]);
 
-$password = $_POST["password"];
-$confirmar = $_POST["confirmar_password"];
+$password   = $_POST["password"];
+$confirmar  = $_POST["confirmar_password"];
 
 /*=========================
 VALIDAR CONTRASEÑAS
 =========================*/
 
 if ($password != $confirmar) {
-
     die("<h3 style='color:red;'>Las contraseñas no coinciden.</h3>");
-
 }
 
 /*=========================
@@ -42,17 +38,12 @@ $sql = "SELECT id_usuario
         WHERE nombre_usuario = ?";
 
 $stmt = $conexion->prepare($sql);
-
 $stmt->bind_param("s", $usuario);
-
 $stmt->execute();
-
 $resultado = $stmt->get_result();
 
 if ($resultado->num_rows > 0) {
-
     die("<h3 style='color:red;'>Ese nombre de usuario ya existe.</h3>");
-
 }
 
 /*=========================
@@ -64,17 +55,12 @@ $sql = "SELECT id_usuario
         WHERE correo = ?";
 
 $stmt = $conexion->prepare($sql);
-
 $stmt->bind_param("s", $correo);
-
 $stmt->execute();
-
 $resultado = $stmt->get_result();
 
 if ($resultado->num_rows > 0) {
-
     die("<h3 style='color:red;'>Ese correo ya está registrado.</h3>");
-
 }
 
 /*=========================
@@ -86,17 +72,12 @@ $sql = "SELECT id_usuario
         WHERE cedula = ?";
 
 $stmt = $conexion->prepare($sql);
-
 $stmt->bind_param("s", $cedula);
-
 $stmt->execute();
-
 $resultado = $stmt->get_result();
 
 if ($resultado->num_rows > 0) {
-
     die("<h3 style='color:red;'>La cédula ya está registrada.</h3>");
-
 }
 
 /*=========================
@@ -106,46 +87,44 @@ REGISTRAR USUARIO
 $id_rol = 3;
 $estado_usuario = "Activo";
 
-
-
 $sql = "INSERT INTO usuario
 (
-    id_rol,
-    nombre_usuario,
-    estado_usuario,
-    contrasena,
-    correo,
-    cedula,
-    nombres,
-    apellidos,
-    telefono,
-    direccion
+id_rol,
+nombre_usuario,
+estado_usuario,
+contrasena,
+correo,
+cedula,
+nombres,
+apellidos,
+telefono,
+direccion
 )
 VALUES
 (
-    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+?, ?, ?, ?, ?, ?, ?, ?, ?, ?
 )";
 
 $stmt = $conexion->prepare($sql);
 
 $stmt->bind_param(
-    "isssssssss",
-    $id_rol,
-    $usuario,
-    $estado_usuario,
-    $password,
-    $correo,
-    $cedula,
-    $nombres,
-    $apellidos,
-    $telefono,
-    $direccion
+"isssssssss",
+$id_rol,
+$usuario,
+$estado_usuario,
+$password,
+$correo,
+$cedula,
+$nombres,
+$apellidos,
+$telefono,
+$direccion
 );
 
 $stmt->execute();
 
 /*=========================
-OBTENER ID DEL USUARIO CREADO
+OBTENER ID DEL USUARIO
 =========================*/
 
 $id_usuario = $conexion->insert_id;
@@ -156,62 +135,26 @@ REGISTRAR CLIENTE
 
 $sql = "INSERT INTO cliente
 (
-    id_usuario,
-    saldo,
-    fecha_registro
+id_usuario,
+saldo,
+fecha_registro
 )
 VALUES
 (
-    ?,
-    0,
-    CURDATE()
+?,
+0,
+CURDATE()
 )";
 
 $stmt = $conexion->prepare($sql);
-
-$stmt->bind_param(
-    "i",
-    $id_usuario
-);
-
+$stmt->bind_param("i",$id_usuario);
 $stmt->execute();
 
 /*=========================
-MENSAJE DE ÉXITO
+REDIRECCIÓN
 =========================*/
 
-echo "
+header("Location: ../vistas/login/login.php?registro=cliente_ok");
+exit();
 
-<div style='text-align:center;margin-top:70px;'>
-
-<h2 style='color:green;'>
-
-Cuenta creada correctamente
-
-</h2>
-
-<p>
-
-Tu cuenta ha sido registrada exitosamente.
-
-</p>
-
-<p>
-
-Ya puedes iniciar sesión en Decarrerita.
-
-</p>
-
-<br>
-
-<a href='../vistas/login/login.php' class='btn btn-login'>
-
-Ir al inicio de sesión
-
-</a>
-
-</div>
-
-";
 ?>
-
